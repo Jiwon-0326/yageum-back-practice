@@ -1,10 +1,13 @@
 package com.example.demo.transaction.service;
 
+import com.example.demo.transaction.controller.TransactionResponse;
 import com.example.demo.transaction.dto.CreateTransactionRequest;
 import com.example.demo.transaction.entity.AccountTransaction;
 import com.example.demo.transaction.repository.TransactionRepository;
 import jakarta.transaction.Transactional;
 import org.springframework.stereotype.Service;
+
+import java.util.List;
 
 @Service
 public class TransactionService {
@@ -29,5 +32,22 @@ public class TransactionService {
         transactionRepository.save(transaction);
 
         return "saved";
+    }
+
+    public List<TransactionResponse> getTransactions() {
+
+        List<AccountTransaction> transactions =
+                transactionRepository.findAll();
+
+        return transactions.stream()
+                .map(transaction -> new TransactionResponse(
+                        transaction.getId(),
+                        transaction.getType(),
+                        transaction.getAmount(),
+                        transaction.getCategory(),
+                        transaction.getMemo(),
+                        transaction.getDate()
+                ))
+                .toList();
     }
 }

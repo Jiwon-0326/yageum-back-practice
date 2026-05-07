@@ -5,6 +5,8 @@ import com.example.demo.transaction.service.TransactionService;
 import lombok.RequiredArgsConstructor;
 import org.springframework.web.bind.annotation.*;
 
+import java.util.List;
+
 @RequiredArgsConstructor
 @RestController
 @RequestMapping("/api/transactions")
@@ -12,8 +14,8 @@ public class TransactionController {
     private final TransactionService transactionService;
 
     @GetMapping
-    public String getTransactions(@RequestParam String month) {
-        return "transactions: " + month;
+    public List<TransactionResponse> getTransactions() {
+        return transactionService.getTransactions();
     }
 
     @PostMapping

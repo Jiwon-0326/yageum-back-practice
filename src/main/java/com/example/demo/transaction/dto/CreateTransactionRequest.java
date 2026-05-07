@@ -1,29 +1,22 @@
 package com.example.demo.transaction.dto;
 
+import lombok.Getter;
+import jakarta.validation.constraints.NotBlank;
+import jakarta.validation.constraints.NotNull;
+
+@Getter
 public class CreateTransactionRequest {
-    private String type;     // income / expense
-    private int amount;
+    @NotBlank
+    private String type;
+
+    @NotNull
+    private Integer amount;
+
+    @NotBlank
     private String category;
+
     private String memo;
-    private String date;     // 일단 String으로 시작
 
-    public String getType() {
-        return type;
-    }
-
-    public int getAmount() {
-        return amount;
-    }
-
-    public String getCategory() {
-        return category;
-    }
-
-    public String getMemo() {
-        return memo;
-    }
-
-    public String getDate() {
-        return date;
-    }
+    @NotBlank
+    private String date;
 }

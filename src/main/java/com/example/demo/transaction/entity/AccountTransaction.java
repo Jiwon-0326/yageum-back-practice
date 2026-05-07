@@ -2,10 +2,12 @@ package com.example.demo.transaction.entity;
 
 import jakarta.persistence.*;
 import lombok.Getter;
+import lombok.Setter;
 import lombok.NoArgsConstructor;
 
 @Entity
 @Getter
+@Setter
 @NoArgsConstructor
 @Table(name = "transactions")
 public class AccountTransaction {

@@ -2,6 +2,7 @@ package com.example.demo.transaction.service;
 
 import com.example.demo.transaction.controller.TransactionResponse;
 import com.example.demo.transaction.dto.CreateTransactionRequest;
+import com.example.demo.transaction.dto.UpdateTransactionRequest;
 import com.example.demo.transaction.entity.AccountTransaction;
 import com.example.demo.transaction.repository.TransactionRepository;
 import jakarta.transaction.Transactional;
@@ -71,5 +72,25 @@ public class TransactionService {
     @Transactional
     public void deleteTransaction(Long id) {
         transactionRepository.deleteById(id);
+    }
+
+    @Transactional
+    public String updateTransaction(
+            Long id,
+            UpdateTransactionRequest request
+    ) {
+
+        AccountTransaction transaction =
+                transactionRepository.findById(id)
+                        .orElseThrow(() ->
+                                new RuntimeException("거래 없음"));
+
+        transaction.setType(request.getType());
+        transaction.setAmount(request.getAmount());
+        transaction.setCategory(request.getCategory());
+        transaction.setMemo(request.getMemo());
+        transaction.setDate(request.getDate());
+
+        return "updated";
     }
 }

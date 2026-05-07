@@ -1,6 +1,7 @@
 package com.example.demo.transaction.controller;
 
 import com.example.demo.transaction.dto.CreateTransactionRequest;
+import com.example.demo.transaction.dto.UpdateTransactionRequest;
 import com.example.demo.transaction.service.TransactionService;
 import lombok.RequiredArgsConstructor;
 import org.springframework.web.bind.annotation.*;
@@ -31,8 +32,12 @@ public class TransactionController {
     }
 
     @PutMapping("/{id}")
-    public String updateTransaction(@PathVariable Long id) {
-        return "update " + id;
+    public String updateTransaction(
+            @PathVariable Long id,
+            @RequestBody UpdateTransactionRequest request
+    ) {
+
+        return transactionService.updateTransaction(id, request);
     }
 
     @DeleteMapping("/{id}")

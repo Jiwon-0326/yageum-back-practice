@@ -1,0 +1,10 @@
+spring:
+  datasource:
+    url: jdbc:mysql://localhost:3306/accountbook
+    username: root
+    password: jiwon0326
+
+  jpa:
+    hibernate:
+      ddl-auto: update
+    show-sql: true

@@ -51,6 +51,23 @@ public class TransactionService {
                 .toList();
     }
 
+    public List<TransactionResponse> getTransactionsByMonth(String month) {
+
+        List<AccountTransaction> transactions =
+                transactionRepository.findByDateStartingWith(month);
+
+        return transactions.stream()
+                .map(transaction -> new TransactionResponse(
+                        transaction.getId(),
+                        transaction.getType(),
+                        transaction.getAmount(),
+                        transaction.getCategory(),
+                        transaction.getMemo(),
+                        transaction.getDate()
+                ))
+                .toList();
+    }
+
     @Transactional
     public void deleteTransaction(Long id) {
         transactionRepository.deleteById(id);

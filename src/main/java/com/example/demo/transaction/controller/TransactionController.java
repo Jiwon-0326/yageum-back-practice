@@ -14,7 +14,14 @@ public class TransactionController {
     private final TransactionService transactionService;
 
     @GetMapping
-    public List<TransactionResponse> getTransactions() {
+    public List<TransactionResponse> getTransactions(
+            @RequestParam(required = false) String month
+    ) {
+
+        if (month != null) {
+            return transactionService.getTransactionsByMonth(month);
+        }
+
         return transactionService.getTransactions();
     }
 
@@ -22,6 +29,7 @@ public class TransactionController {
     public String createTransaction(@RequestBody CreateTransactionRequest request) {
         return transactionService.create(request);
     }
+
     @PutMapping("/{id}")
     public String updateTransaction(@PathVariable Long id) {
         return "update " + id;

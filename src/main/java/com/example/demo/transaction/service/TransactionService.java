@@ -26,6 +26,7 @@ public class TransactionService {
                 request.getType(),
                 request.getAmount(),
                 request.getCategory(),
+                request.getMerchant(),
                 request.getMemo(),
                 request.getDate()
         );
@@ -46,6 +47,7 @@ public class TransactionService {
                         transaction.getType(),
                         transaction.getAmount(),
                         transaction.getCategory(),
+                        transaction.getMerchant(),
                         transaction.getMemo(),
                         transaction.getDate()
                 ))
@@ -63,6 +65,7 @@ public class TransactionService {
                         transaction.getType(),
                         transaction.getAmount(),
                         transaction.getCategory(),
+                        transaction.getMerchant(),
                         transaction.getMemo(),
                         transaction.getDate()
                 ))
@@ -88,6 +91,7 @@ public class TransactionService {
         transaction.setType(request.getType());
         transaction.setAmount(request.getAmount());
         transaction.setCategory(request.getCategory());
+        transaction.setMerchant(request.getMerchant());
         transaction.setMemo(request.getMemo());
         transaction.setDate(request.getDate());
 

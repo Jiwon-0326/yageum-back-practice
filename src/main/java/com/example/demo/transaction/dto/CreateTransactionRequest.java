@@ -19,4 +19,6 @@ public class CreateTransactionRequest {
 
     @NotBlank
     private String date;
+
+    private String merchant;
 }

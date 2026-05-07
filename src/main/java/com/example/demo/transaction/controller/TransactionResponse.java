@@ -11,6 +11,7 @@ public class TransactionResponse {
     private String type;
     private int amount;
     private String category;
+    private String merchant;
     private String memo;
     private String date;
 }

@@ -20,4 +20,6 @@ public class UpdateTransactionRequest {
 
     @NotBlank
     private String date;
+
+    private String merchant;
 }

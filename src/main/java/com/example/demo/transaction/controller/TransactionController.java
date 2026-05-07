@@ -29,6 +29,7 @@ public class TransactionController {
 
     @DeleteMapping("/{id}")
     public String deleteTransaction(@PathVariable Long id) {
-        return "delete " + id;
+        transactionService.deleteTransaction(id);
+        return "deleted";
     }
 }

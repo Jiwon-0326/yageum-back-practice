@@ -50,4 +50,9 @@ public class TransactionService {
                 ))
                 .toList();
     }
+
+    @Transactional
+    public void deleteTransaction(Long id) {
+        transactionRepository.deleteById(id);
+    }
 }
